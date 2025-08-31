@@ -1,0 +1,10 @@
+openapi: 3.0.1
+info:
+  title: my-payp-al
+  x-cortex-tag: my-payp-al
+  x-cortex-git:
+    github:
+      repository: cremerica/my-payp-al
+  x-cortex-custom-metadata:
+    cortex-template-version: 0.1
+    cortex-generated-timestamp: 2025-08-31T21:32:23.112765005

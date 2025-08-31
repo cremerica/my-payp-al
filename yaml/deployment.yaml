@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-payp-al-deployment
+  labels:
+    app: my-payp-al
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-payp-al
+  template:
+    metadata:
+      labels:
+        app: my-payp-al
+    spec:
+      containers:
+      - name: my-payp-al
+        image: nginx:1.21
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-payp-al-service
+spec:
+  selector:
+    app: my-payp-al
+  ports:
+  - port: 80
+    targetPort: 80
+  type: LoadBalancer
